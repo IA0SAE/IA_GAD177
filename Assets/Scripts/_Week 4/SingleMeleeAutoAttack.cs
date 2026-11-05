@@ -40,7 +40,8 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         // TODO: Check if playerSpriteRenderer is null.
         // If it is, get the SpriteRenderer from this GameObject or its children.
 
-
+        if (useAttackAnimation)
+        playerSpriteRenderer = GetComponent<SpriteRenderer>();
 
         // Get the Animator if one has not been assigned.
         if (animator == null)
@@ -50,7 +51,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
 
         // TODO: Set the attack timer to the cooldown value.
 
-
+        
 
         if (showDebugLogs == true)
         {
@@ -101,22 +102,22 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         {
             // TODO: Call the Attack function.
 
-
+            Attack();
 
             // TODO: Reset attackTimer to the cooldown value.
 
-
+            attackTimer = cooldown;
         }
     }
 
     private void Attack()
     {
         // TODO: Call the function that performs the melee slash.
-
+        PerformSlash();
 
 
         // TODO: Call the function that plays the attack animation.
-
+        PlayAttackAnimation();
 
     }
 
