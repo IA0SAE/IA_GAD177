@@ -25,7 +25,8 @@ public class EnemyDamageOnTouch : MonoBehaviour
     {
         // TODO: Check if audioSource is null.
         // If it is, get the AudioSource component from this GameObject.
-
+        if (audioSource == null)
+            audioSource = GetComponent<AudioSource>();
 
     }
 
