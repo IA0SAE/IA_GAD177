@@ -49,9 +49,7 @@ public class EnemyDamageOnTouch : MonoBehaviour
         // - Call PlayHitSound.
         // - Print the damage dealt if debug logs are enabled.
 
-
-
-
+        if (playerHealth != null)
 
         // TODO: Check whether knockback is enabled.
         if (applyKnockback == true)

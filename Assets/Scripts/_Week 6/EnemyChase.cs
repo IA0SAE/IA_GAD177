@@ -26,15 +26,16 @@ public class EnemyChase : MonoBehaviour
     {
         // TODO: Get the Rigidbody2D component from this GameObject.
 
-
+        rb = GetComponent<Rigidbody2D>();
 
         // TODO: Check if animator is null.
         // If it is, get the Animator component from this GameObject.
 
-
+             
 
         // TODO: Check if spriteRenderer is null.
         // If it is, get the SpriteRenderer from this GameObject or its children.
+
 
 
     }
@@ -50,6 +51,8 @@ public class EnemyChase : MonoBehaviour
             // TODO: Check that playerObject is not null.
             // If it exists, set target to the player's Transform.
 
+            if (playerObject  != null) 
+                target = playerObject.transform;
 
         }
     }
@@ -58,9 +61,12 @@ public class EnemyChase : MonoBehaviour
     {
         // TODO: Check if target is null.
         // If it is, stop the enemy moving and stop this function.
+        GameObject playerObject = GetComponent<GameObject>();
 
-
-
+        if (playerObject == null)
+        {
+            return;
+        }
         // TODO: Calculate the direction from the enemy to the target.
         // Normalise the direction and store it in moveDirection.
 
@@ -68,15 +74,15 @@ public class EnemyChase : MonoBehaviour
 
         // TODO: Move the enemy using moveDirection and moveSpeed.
 
-
+        
 
         // TODO: Call the function that updates the animation.
 
-
+        UpdateAnimation();
 
         // TODO: Call the function that updates the sprite direction.
 
-
+        UpdateSpriteFlip();
     }
 
     private void UpdateAnimation()

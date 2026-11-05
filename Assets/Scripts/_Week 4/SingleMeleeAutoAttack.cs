@@ -51,7 +51,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
 
         // TODO: Set the attack timer to the cooldown value.
 
-        
+        attackTimer = cooldown;
 
         if (showDebugLogs == true)
         {
