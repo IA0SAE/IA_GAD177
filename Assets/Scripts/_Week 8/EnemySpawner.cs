@@ -62,11 +62,12 @@ public class EnemySpawner : MonoBehaviour
     {
         // TODO: Call the function that plays the idle animation.
 
-
+        PlayIdleAnimation();
 
         // TODO: If debug logs are enabled, print that the EnemySpawner has started.
 
-
+        if (showDebugLogs == true)
+            Debug.Log("EnemySpawner started");
 
         // TODO: Check that gameManager is not null.
         // If it exists, call AddSpawner.
@@ -78,7 +79,7 @@ public class EnemySpawner : MonoBehaviour
     {
         // TODO: Call the function that handles the debug input.
 
-
+        HandleDebugInput();
 
         // TODO: Check whether spawning is disabled.
         // If it is, stop this function.
@@ -171,11 +172,12 @@ public class EnemySpawner : MonoBehaviour
     {
         // TODO: Set spawningEnabled to false.
 
-
+        spawningEnabled = false;
 
         // TODO: If debug logs are enabled, print that spawning has stopped.
 
-
+        if (showDebugLogs = true)
+            Debug.Log("Spawning Stopped");
     }
 
     public void SpawnerDestroyed()

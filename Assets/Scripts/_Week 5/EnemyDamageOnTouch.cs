@@ -69,15 +69,17 @@ public class EnemyDamageOnTouch : MonoBehaviour
                 // Calculate where the Rigidbody2D should move to.
                 Vector2 targetPosition = playerRb.position + direction * knockbackDistance;
 
-                // TODO: Move the player's Rigidbody2D to targetPosition. Hint you'll need to use the Move Function of rigidbody.
-
-                
-
-                // TODO: If debug logs are enabled,
-                // print the new knockback position.
+                    // TODO: Move the player's Rigidbody2D to targetPosition. Hint you'll need to use the Move Function of rigidbody.
 
 
-            }
+
+                    // TODO: If debug logs are enabled,
+                    // print the new knockback position.
+
+                    if (showDebugLogs == true)
+                        Debug.Log("Knockbacked" + targetPosition);
+
+            } 
         }
     }
 
