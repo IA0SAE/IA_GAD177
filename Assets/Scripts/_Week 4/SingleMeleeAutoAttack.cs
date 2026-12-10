@@ -1,4 +1,6 @@
-﻿using UnityEngine;
+﻿using UnityEditor.Experimental.GraphView;
+using UnityEditor.Tilemaps;
+using UnityEngine;
 
 public class SingleMeleeAutoAttack : MonoBehaviour
 {
@@ -52,7 +54,6 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         // TODO: Set the attack timer to the cooldown value.
 
         attackTimer = cooldown;
-
         if (showDebugLogs == true)
         {
             Debug.Log("SingleMeleeAutoAttack: Started. Damage = " + damage + ", Cooldown = " + cooldown);
@@ -77,13 +78,27 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         {
             // TODO: Set facingRight based on whether the SpriteRenderer is flipped.
 
-
+            if (playerSpriteRenderer.flipX == true)
+            {
+                facingRight = false;
+            }
+            else
+            {
+                facingRight= true;
+            }
         }
         else
         {
             // TODO: Set facingRight based on whether the SpriteRenderer is flipped.
 
-
+            if (playerSpriteRenderer.flipX == true)
+            {
+                facingRight = true;
+            }
+            else
+            {
+                facingRight = false;
+            }
         }
     }
 
@@ -98,7 +113,7 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         attackTimer -= Time.deltaTime;
 
         // When the timer reaches 0, attack and reset the timer.
-        if (attackTimer <= 0f)
+        if (attackTimer >= 0f)
         {
             // TODO: Call the Attack function.
 
@@ -151,6 +166,8 @@ public class SingleMeleeAutoAttack : MonoBehaviour
     {
         if (slashPrefab == null)
         {
+           
+
             if (showDebugLogs == true)
             {
                 Debug.LogWarning("SingleMeleeAutoAttack: No slashPrefab assigned.");
@@ -173,16 +190,26 @@ public class SingleMeleeAutoAttack : MonoBehaviour
         if (flipSlashWhenFacingLeft == true)
         {
             // TODO: Get the SpriteRenderer from the slash object.
-            SpriteRenderer slashRenderer = null;
+            SpriteRenderer slashRenderer = slashObj.GetComponent<SpriteRenderer>();
 
             // TODO: Check that slashRenderer is not null.
             // If it exists, set its flipX value based on facingRight.
-
+            if (slashRenderer == null)
+                return;
+            if (facingRight == true)
+            {
+                slashRenderer.flipX = false;
+            }
+            else slashRenderer.flipX = true;
 
         }
 
         // TODO: Get the MeleeSlash script from the slash object.
-        MeleeSlash slash = null;
+        MeleeSlash slash = slashObj.GetComponent<MeleeSlash>();
+        if (slash == null)
+            return;
+
+        slash.Initialize(damage);
 
         // TODO: Check that slash is not null.
         // If it exists, call Initialize and give it the player's damage.
