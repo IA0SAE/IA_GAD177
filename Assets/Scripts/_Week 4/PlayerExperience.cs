@@ -113,7 +113,7 @@ public class PlayerExperience : MonoBehaviour
 
         // TODO: Print the player's new level to the Console.
 
-       
+        Debug.Log("New Level" + level);
 
 
         // TODO: Call the function that updates the Level UI.

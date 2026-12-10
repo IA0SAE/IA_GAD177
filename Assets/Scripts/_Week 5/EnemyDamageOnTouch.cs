@@ -71,7 +71,7 @@ public class EnemyDamageOnTouch : MonoBehaviour
 
                 // TODO: Move the player's Rigidbody2D to targetPosition. Hint you'll need to use the Move Function of rigidbody.
 
-
+                
 
                 // TODO: If debug logs are enabled,
                 // print the new knockback position.
